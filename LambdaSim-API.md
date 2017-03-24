@@ -33,6 +33,8 @@ The API allows to retrieve this file with
 
 In case of success the server replies with a status code 200
 and the body of the response is the XML model description file.
+In case the file is missing the server replies with a status code
+404.
 
 #### `GET API config (JSON)`
 
