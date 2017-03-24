@@ -27,4 +27,4 @@ generic URL with `https://<...>/FUNCTION_NAME`.
 
 #### `GET dashboard (JSON)`
 
-### `POST simulation request (JSON)`
+#### `POST simulation request (JSON)`
