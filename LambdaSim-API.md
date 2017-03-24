@@ -21,10 +21,10 @@ where
 In the following sections to simplify the notation we'll reference to a
 generic URL with `https://<...>/FUNCTION_NAME`.
 
-### `GET Model description (XML)`
+#### `GET Model description (XML)`
 
-### `GET API config (JSON)`
+#### `GET API config (JSON)`
 
-### `GET dashboard (JSON)`
+#### `GET dashboard (JSON)`
 
 ### `POST simulation request (JSON)`
