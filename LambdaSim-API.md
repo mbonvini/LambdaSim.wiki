@@ -3,7 +3,7 @@
 This document describes the methods that are available for
 an API created by LambdaSim.
 
-### URL structure
+#### URL structure
 
 LambdaSim uses ApiGateway to create a public API.
 ApiGateway builds URLs that have the following structure
@@ -22,6 +22,17 @@ In the following sections to simplify the notation we'll reference to a
 generic URL with `https://<...>/FUNCTION_NAME`.
 
 #### `GET Model description (XML)`
+
+LambdaSim uses models that are exported using the Functional Mockup
+Interface standard [FMI](https://www.fmi-standard.org). Such models,
+also known as Functional Mockup Units (FMUs) contain an XML
+model description file.
+The API allows to retrieve this file with
+
+`GET https://<...>/FUNCTION_NAME`
+
+In case of success the server replies with a status code 200
+and the body of the response is the XML model description file.
 
 #### `GET API config (JSON)`
 
