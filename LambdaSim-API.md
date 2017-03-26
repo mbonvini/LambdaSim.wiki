@@ -89,7 +89,7 @@ plain markdown text file, for example using cURL
 **NOTE**: Please note that the `readme.md` file is optional, this
 means that an API that can correctly perform simulations might not have one.
 
-#### `POST simulation request (JSON)`
+#### `POST https://<...>/FUNCTION_NAME`
 
 The POST method of the API can be used to perform a simulation and retrieve
 the results. With a POST you provide to the server the details of the
@@ -111,3 +111,9 @@ specify a simulation request
 | options    | object | NO       | Object that contains options accepted by PyFMI  |
 | parameters | object | NO       | Object that maps parameter names to their value |
 | input_name | string | NO       | Name of the input file to be used               |
+
+In case of success the API returns a JSON object that contains the names of the
+model variables and their values during the simulated period. The name of the properties
+depends on the model and their number can be dynamically selected using the
+`options`. The only property that is present in every response is `time`, that is 
+a list containing the time values on the simulation time grid.
