@@ -21,19 +21,9 @@ where
 In the following sections to simplify the notation we'll reference to a
 generic URL with `https://<...>/FUNCTION_NAME`.
 
-#### Overview
-
-| Method | Parameter       | Data                                          | Response type  | Description                                                |
-|--------|-----------------|-----------------------------------------------|----------------|-----------------------------------------------------------------|
-| GET    |                 |                                               |  XML           | Get the model description file of the model                      |
-| GET    |`config=true`    |                                               |  JSON          | Get the configuration file used to deploy the API            |
-| GET    |`readme=true`    |                                               |  MARKDOWN      | Get a description of the model formatted in Markdown             |
-| GET    |`dashboard=true` |                                               |  JSON          | Get a JSON document that describe how to build a dashboard |
-| POST   |                 | [SimulationOptionsObject](#sim-options-object)|  JSON          | Request to run a simulation and returns the results           |
-
 #### `GET https://<...>/FUNCTION_NAME`
 
-**LambdaSim** uses models exported using the Functional Mockup
+**LambdaSim** builds API for models exported using the Functional Mockup
 Interface standard [FMI](https://www.fmi-standard.org). Such models,
 also known as Functional Mockup Units (FMUs) contain an XML
 model description file. The API allows to retrieve this file,
@@ -63,10 +53,44 @@ The API itself provides this configuration file if the boolean query parameter
 
 #### `GET https://<...>/FUNCTION_NAME?dashboard=true`
 
+When you build an API with **LambdaSim** you can define a JSON file
+that describes the structure of a dashboard for modifying parameters
+and visualizing simulation results. An example of JSON file definition
+for a dashboard is
+[this](https://github.com/mbonvini/LambdaSim/blob/master/apps/simple_building/dashboard.json).
+A GET request to API using the query parameter `dashboard=true` returns the
+JSON file dashboard definition, for example using cURL
+
+    curl -X GET https://<...>/FUNCTION_NAME?dashboard=true
+
+| Code  | Response type    | Description                                  |
+|-------|------------------|----------------------------------------------|
+| 200   | application/json | The dashboard definition file                |
+| 404   | application/json | Error in case of missing file on the server  |
+
+**NOTE**: Please note that the dashboard definition file is optional, this
+means that an API that can correctly perform simulations might not have one.
+
 #### `GET https://<...>/FUNCTION_NAME?readme=true`
+
+When you build an API with **LambdaSim** you can provide a readme file
+formatted using Markdown. This file generally contains a short description
+of the model. For example see [readme.md](https://github.com/mbonvini/LambdaSim/blob/master/apps/simple_building/readme.md).
+A GET request to API using the query parameter `readme=true` returns the
+plain markdown text file, for example using cURL
+
+    curl -X GET https://<...>/FUNCTION_NAME?readme=true
+
+| Code  | Response type    | Description                                  |
+|-------|------------------|----------------------------------------------|
+| 200   | plain/text       | The content of the readme.md file            |
+| 404   | application/json | Error in case of missing file on the server  |
+
+**NOTE**: Please note that the `readme.md` file is optional, this
+means that an API that can correctly perform simulations might not have one.
 
 #### `POST simulation request (JSON)`
 
-#### <a name="sim-options-object"></a> Simulation options object
-
-This is a parameter object
+The POST method of the API can be used to perform a simulation and retrieve
+the results. With a POST you provide to the server the details of the
+simulation and the server returns the results.
