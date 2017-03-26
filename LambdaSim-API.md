@@ -112,6 +112,59 @@ specify a simulation request
 | parameters | object | NO       | Object that maps parameter names to their value |
 | input_name | string | NO       | Name of the input file to be used               |
 
+The list of options available via PyFMI are available 
+[here](http://www.jmodelica.org/page/27667).
+
+The following is a list of the default options, please not that you can customize
+the default options when you deploy your model using **LambdaSim**.
+
+```
+{
+ 'CVode_options': {
+     'atol': 'Default',
+     'discr': 'BDF',
+     'external_event_detection': false,
+     'iter': 'Newton',
+     'rtol': 'Default'
+ },
+ 'Dopri5_options': {
+     'atol': 'Default',
+     'rtol': 'Default'
+ },
+ 'ExplicitEuler_options': {},
+ 'ImplicitEuler_options': {},
+ 'LSODAR_options': {
+     'atol': 'Default',
+     'rtol': 'Default'
+ },
+ 'Radau5ODE_options': {
+     'atol': 'Default',
+     'rtol': 'Default'
+ },
+ 'RodasODE_options': {
+     'atol': 'Default',
+     'rtol': 'Default'
+ },
+ 'RungeKutta34_options': {
+     'atol': 'Default',
+     'rtol': 'Default'
+ },
+ 'extra_equations': null,
+ 'filter': null,
+ 'initialize': true,
+ 'logging': false,
+ 'ncp': 0,
+ 'result_file_name': '',
+ 'result_handler': null,
+ 'result_handling': 'file',
+ 'return_result': true,
+ 'sensitivities': null,
+ 'solver': 'CVode',
+ 'with_jacobian': false,
+ 'write_scaled_result': false
+}
+```
+
 In case of success the API returns a JSON object that contains the names of the
 model variables and their values during the simulated period. The name of the properties
 depends on the model and their number can be dynamically selected using the
@@ -123,3 +176,43 @@ a list containing the time values on the simulation time grid.
 | 200   | application/json | The results of the simulation                      |
 | 400   | application/json | Error in case of bad inputs or malformed request   |
 | 500   | application/json | Error in case of errors while simulating the model |
+
+The following are some examples that show possible errors.
+
+**Request with missing `final_time`**
+
+    curl -X POST -d '{"start_time":0}' \
+    https://<...>/FUNCTION_NAME
+    {
+      "code": "400",
+      "error_message": "Missing parameter 'final_time'"
+    }
+
+**Request with `final_time < start_time`**
+
+    curl -X POST -d '{"start_time":10,"final_time":0}' \
+    https://<...>/FUNCTION_NAME
+    {
+      "code": "400",
+      "error_message": "The parameter 'final_time'=0.0 <= 'start_time'=10.0"
+    }
+
+**Request with wrong parameter name**
+
+    curl -X POST -d '{"start_time":0, "final_time":86400, "parameters": {"a": 3}}' \
+    https://<...>/FUNCTION_NAME
+    {
+      "code": "400",
+      "error_message": "Error while setting parameter a=3. The variable a could not be found."
+    }
+
+**Request with invalid options**
+
+    curl -X POST -d '{"start_time":0, "final_time":86400, "options": {"a": 3}}' \
+    https://<...>/FUNCTION_NAME
+    {
+      "code": "500",
+      "error_message": "Internal error while simulating the model: The key: a, is not a valid algorithm option"
+    }
+    
+    
