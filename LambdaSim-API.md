@@ -94,3 +94,20 @@ means that an API that can correctly perform simulations might not have one.
 The POST method of the API can be used to perform a simulation and retrieve
 the results. With a POST you provide to the server the details of the
 simulation and the server returns the results.
+
+The POST request accepts JSON data that specifies the details
+of a simulation, for example using cURL you can request
+to simulate the model from 0 [s] to 10 [s] as
+
+     curl -X POST -d '{"start_time":0,"final_time":10}' https://<...>/FUNCTION_NAME
+
+The following table lists the properties of the JSON data that
+specify a simulation request
+
+| Name       | Type   | Required | Description                                     |
+|------------|--------|----------|-------------------------------------------------|
+| start_time | float  | YES      | The start time of the simulation in seconds     |
+| final_time | float  | YES      | The end time of the simulation in seconds       |
+| options    | object | NO       | Object that contains options accepted by PyFMI  |
+| parameters | object | NO       | Object that maps parameter names to their value |
+| input_name | string | NO       | Name of the input file to be used               |
