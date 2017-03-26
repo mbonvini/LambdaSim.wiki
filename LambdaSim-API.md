@@ -117,3 +117,9 @@ model variables and their values during the simulated period. The name of the pr
 depends on the model and their number can be dynamically selected using the
 `options`. The only property that is present in every response is `time`, that is 
 a list containing the time values on the simulation time grid.
+
+| Code  | Response type    | Description                                        |
+|-------|------------------|----------------------------------------------------|
+| 200   | application/json | The results of the simulation                      |
+| 400   | application/json | Error in case of bad inputs or malformed request   |
+| 500   | application/json | Error in case of errors while simulating the model |
