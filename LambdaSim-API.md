@@ -29,10 +29,23 @@ for example using cURL
 
     curl -X GET https://<...>/FUNCTION_NAME
 
-| Code  | Response type    | Description                                 |
-|-------|------------------|---------------------------------------------|
-| 200   | application/xml  | The model description file of the FMU model |
-| 404   | application/json | Error in case of missing file on the server |
+<table>
+  <tr>
+    <th>Code</th>
+    <th>Response type</th> 
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>200</td>
+    <td>application/xml</td> 
+    <td>The model description file of the FMU model</td>
+  </tr>
+  <tr>
+    <td>404</td>
+    <td>application/json</td> 
+    <td>Error in case of missing file on the server</td>
+  </tr>
+</table>
 
 #### `GET https://<...>/FUNCTION_NAME?config=true`
 
