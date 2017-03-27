@@ -1,7 +1,5 @@
-# λ-Sim API
-
-This document describes the methods that are available for
-an API created by LambdaSim.
+This document describes the methods that available for
+APIs created by LambdaSim.
 
 #### URL structure
 
