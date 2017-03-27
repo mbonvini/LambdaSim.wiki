@@ -57,10 +57,23 @@ The API itself provides this configuration file if the boolean query parameter
 
     curl -X GET https://<...>/FUNCTION_NAME?config=true
 
-| Code  | Response type    | Description                                  |
-|-------|------------------|----------------------------------------------|
-| 200   | application/json | The configuration file used to build the API |
-| 404   | application/json | Error in case of missing file on the server  |
+<table>
+  <tr>
+    <th>Code</th>
+    <th>Response type</th> 
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>200</td>
+    <td>application/json</td> 
+    <td>The configuration file used to build the API</td>
+  </tr>
+  <tr>
+    <td>404</td>
+    <td>application/json</td> 
+    <td>Error in case of missing file on the server</td>
+  </tr>
+</table>
 
 #### `GET https://<...>/FUNCTION_NAME?dashboard=true`
 
@@ -74,10 +87,23 @@ JSON file dashboard definition, for example using cURL
 
     curl -X GET https://<...>/FUNCTION_NAME?dashboard=true
 
-| Code  | Response type    | Description                                  |
-|-------|------------------|----------------------------------------------|
-| 200   | application/json | The dashboard definition file                |
-| 404   | application/json | Error in case of missing file on the server  |
+<table>
+  <tr>
+    <th>Code</th>
+    <th>Response type</th> 
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>200</td>
+    <td>application/json</td> 
+    <td>The dashboard definition file</td>
+  </tr>
+  <tr>
+    <td>404</td>
+    <td>application/json</td> 
+    <td>Error in case of missing file on the server</td>
+  </tr>
+</table>
 
 **NOTE**: Please note that the dashboard definition file is optional, this
 means that an API that can correctly perform simulations might not have one.
@@ -92,10 +118,23 @@ plain markdown text file, for example using cURL
 
     curl -X GET https://<...>/FUNCTION_NAME?readme=true
 
-| Code  | Response type    | Description                                  |
-|-------|------------------|----------------------------------------------|
-| 200   | plain/text       | The content of the readme.md file            |
-| 404   | application/json | Error in case of missing file on the server  |
+<table>
+  <tr>
+    <th>Code</th>
+    <th>Response type</th> 
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>200</td>
+    <td>plain/text</td> 
+    <td>The content of the readme.md file</td>
+  </tr>
+  <tr>
+    <td>404</td>
+    <td>application/json</td> 
+    <td>Error in case of missing file on the server</td>
+  </tr>
+</table>
 
 **NOTE**: Please note that the `readme.md` file is optional, this
 means that an API that can correctly perform simulations might not have one.
@@ -115,13 +154,44 @@ to simulate the model from 0 [s] to 10 [s] as
 The following table lists the properties of the JSON data that
 specify a simulation request
 
-| Name       | Type   | Required | Description                                     |
-|------------|--------|----------|-------------------------------------------------|
-| start_time | float  | YES      | The start time of the simulation in seconds     |
-| final_time | float  | YES      | The end time of the simulation in seconds       |
-| options    | object | NO       | Object that contains options accepted by PyFMI  |
-| parameters | object | NO       | Object that maps parameter names to their value |
-| input_name | string | NO       | Name of the input file to be used               |
+<table style="width:100%">
+  <tr>
+    <th>Name</th>
+    <th>Type</th>
+    <th>Required</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>start_time</td>
+    <td>float</td>
+    <td>YES</td>
+    <td>The start time of the simulation in seconds</td>
+  </tr>
+  <tr>
+    <td>final_time</td>
+    <td>float</td>
+    <td>YES</td>
+    <td>The end time of the simulation in seconds</td>
+  </tr>
+  <tr>
+    <td>options</td>
+    <td>object</td>
+    <td>NO</td>
+    <td>Object that contains options accepted by PyFMI</td>
+  </tr>
+  <tr>
+    <td>parameters</td>
+    <td>object</td>
+    <td>NO</td>
+    <td>Object that maps parameter names to their value</td>
+  </tr>
+  <tr>
+    <td>input_name</td>
+    <td>string</td>
+    <td>NO</td>
+    <td>Name of the input file to be used</td>
+  </tr>
+</table>
 
 The list of options available via PyFMI are available 
 [here](http://www.jmodelica.org/page/27667).
@@ -182,11 +252,28 @@ depends on the model and their number can be dynamically selected using the
 `options`. The only property that is present in every response is `time`, that is 
 a list containing the time values on the simulation time grid.
 
-| Code  | Response type    | Description                                        |
-|-------|------------------|----------------------------------------------------|
-| 200   | application/json | The results of the simulation                      |
-| 400   | application/json | Error in case of bad inputs or malformed request   |
-| 500   | application/json | Error in case of errors while simulating the model |
+<table>
+  <tr>
+    <th>Code</th>
+    <th>Response type</th> 
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>200</td>
+    <td>application/json</td> 
+    <td>The results of the simulation</td>
+  </tr>
+  <tr>
+    <td>400</td>
+    <td>application/json</td> 
+    <td>Error in case of bad inputs or malformed request</td>
+  </tr>
+  <tr>
+    <td>500</td>
+    <td>application/json</td> 
+    <td>Error in case of errors while simulating the model</td>
+  </tr>
+</table>
 
 The following are some examples that show possible errors.
 
@@ -225,5 +312,4 @@ The following are some examples that show possible errors.
       "code": "500",
       "error_message": "Internal error while simulating the model: The key: a, is not a valid algorithm option"
     }
-    
     
