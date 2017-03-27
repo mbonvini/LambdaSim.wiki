@@ -29,7 +29,7 @@ for example using cURL
 
     curl -X GET https://<...>/FUNCTION_NAME
 
-<table>
+<table style="width:100%" class="striped">
   <tr>
     <th>Code</th>
     <th>Response type</th> 
@@ -57,7 +57,7 @@ The API itself provides this configuration file if the boolean query parameter
 
     curl -X GET https://<...>/FUNCTION_NAME?config=true
 
-<table>
+<table style="width:100%" class="striped">
   <tr>
     <th>Code</th>
     <th>Response type</th> 
@@ -87,7 +87,7 @@ JSON file dashboard definition, for example using cURL
 
     curl -X GET https://<...>/FUNCTION_NAME?dashboard=true
 
-<table>
+<table style="width:100%" class="striped">
   <tr>
     <th>Code</th>
     <th>Response type</th> 
@@ -118,7 +118,7 @@ plain markdown text file, for example using cURL
 
     curl -X GET https://<...>/FUNCTION_NAME?readme=true
 
-<table>
+<table style="width:100%" class="striped">
   <tr>
     <th>Code</th>
     <th>Response type</th> 
@@ -154,7 +154,7 @@ to simulate the model from 0 [s] to 10 [s] as
 The following table lists the properties of the JSON data that
 specify a simulation request
 
-<table style="width:100%">
+<table style="width:100%" class="striped">
   <tr>
     <th>Name</th>
     <th>Type</th>
@@ -252,7 +252,7 @@ depends on the model and their number can be dynamically selected using the
 `options`. The only property that is present in every response is `time`, that is 
 a list containing the time values on the simulation time grid.
 
-<table>
+<table style="width:100%" class="striped">
   <tr>
     <th>Code</th>
     <th>Response type</th> 
